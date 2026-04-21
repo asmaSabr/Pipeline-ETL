@@ -1,0 +1,71 @@
+version: '3.8'
+
+services:
+  # ─── Base de données MySQL ───────────────────────
+  mysql:
+    image: mysql:8.0
+    container_name: mysql_retail
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: retail_db
+      MYSQL_USER: retail_user
+      MYSQL_PASSWORD: retail_pass
+    ports:
+      - '3306:3306'
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./sql:/docker-entrypoint-initdb.d   # charge retail_db.sql auto
+    networks:
+      - hadoop_net
+
+  # ─── Hadoop NameNode (maître) ─────────────────────
+  namenode:
+    image: bde2020/hadoop-namenode:2.0.0-hadoop3.2.1-java8
+    container_name: namenode
+    environment:
+      - CLUSTER_NAME=retail_cluster
+    env_file:
+      - ./hadoop.env
+    ports:
+      - '9870:9870'   # Interface Web Hadoop
+      - '9000:9000'   # Port HDFS
+    volumes:
+      - namenode_data:/hadoop/dfs/name
+    networks:
+      - hadoop_net
+
+  # ─── Hadoop DataNode (stockage) ───────────────────
+  datanode:
+    image: bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8
+    container_name: datanode
+    depends_on:
+      - namenode
+    env_file:
+      - ./hadoop.env
+    volumes:
+      - datanode_data:/hadoop/dfs/data
+    networks:
+      - hadoop_net
+
+  # ─── Sqoop ────────────────────────────────────────
+  sqoop:
+    image: dvoros/sqoop
+    container_name: sqoop
+    depends_on:
+      - mysql
+      - namenode
+    environment:
+      - HADOOP_NAMENODE=namenode
+    networks:
+      - hadoop_net
+    stdin_open: true
+    tty: true
+
+volumes:
+  mysql_data:
+  namenode_data:
+  datanode_data:
+
+networks:
+  hadoop_net:
+    driver: bridge
