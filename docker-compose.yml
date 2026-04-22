@@ -60,6 +60,29 @@ services:
       - hadoop_net
     stdin_open: true
     tty: true
+  # ─── Spark Master ─────────────────────────────────
+  spark-master:
+    image: bitnami/spark:3.3.0
+    container_name: spark-master
+    environment:
+      - SPARK_MODE=master
+    ports:
+      - "8080:8080"
+      - "7077:7077"
+    networks:
+      - hadoop_net
+
+  # ─── Spark Worker ─────────────────────────────────
+  spark-worker:
+    image: bitnami/spark:3.3.0
+    container_name: spark-worker
+    environment:
+      - SPARK_MODE=worker
+      - SPARK_MASTER_URL=spark://spark-master:7077
+    depends_on:
+      - spark-master
+    networks:
+      - hadoop_net
 
 volumes:
   mysql_data:
