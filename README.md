@@ -54,16 +54,16 @@ Les données Gold sont exportées vers MySQL puis visualisées dans Apache Super
 ## Screenshots
 
                                       
-![Revenue par mois ]<img width="1514" height="1076" alt="image" src="https://github.com/user-attachments/assets/f3a584ba-347c-4cc7-80c1-8730f796315d" />
+**Revenue par mois**<img width="1514" height="1076" alt="image" src="https://github.com/user-attachments/assets/f3a584ba-347c-4cc7-80c1-8730f796315d" />
 
 
-![Top Clients]<img width="1858" height="1027" alt="image" src="https://github.com/user-attachments/assets/06511567-7e2e-49d3-a022-65966f045281" />
+**Top Clients**<img width="1858" height="1027" alt="image" src="https://github.com/user-attachments/assets/06511567-7e2e-49d3-a022-65966f045281" />
 
-![Contribution par catégorie]<img width="1929" height="950" alt="image" src="https://github.com/user-attachments/assets/73de7226-ee78-4d1e-8b39-153e2b21acd5" />
-![Revenue par état]<img width="2019" height="977" alt="image" src="https://github.com/user-attachments/assets/cd1dbbc1-5c81-4213-9f47-46b4e0080584" />
-![Top Produits]<img width="2535" height="960" alt="image" src="https://github.com/user-attachments/assets/6a111226-62b5-40e7-b748-196a84265d9d" />
-![Panier moyen par client]<img width="1815" height="1191" alt="image" src="https://github.com/user-attachments/assets/ada0c675-2b7a-4c20-a5ce-01a71cebe192" />
-![Revenue par catégorie]<img width="2428" height="1107" alt="image" src="https://github.com/user-attachments/assets/b5a890b5-8897-4a0d-be6b-f2b0b9a0c490" />
+**Contribution par catégorie**<img width="1929" height="950" alt="image" src="https://github.com/user-attachments/assets/73de7226-ee78-4d1e-8b39-153e2b21acd5" />
+**Revenue par état**<img width="2019" height="977" alt="image" src="https://github.com/user-attachments/assets/cd1dbbc1-5c81-4213-9f47-46b4e0080584" />
+**Top Produits**<img width="2535" height="960" alt="image" src="https://github.com/user-attachments/assets/6a111226-62b5-40e7-b748-196a84265d9d" />
+**Panier moyen par client**<img width="1815" height="1191" alt="image" src="https://github.com/user-attachments/assets/ada0c675-2b7a-4c20-a5ce-01a71cebe192" />
+**Revenue par catégorie**<img width="2428" height="1107" alt="image" src="https://github.com/user-attachments/assets/b5a890b5-8897-4a0d-be6b-f2b0b9a0c490" />
 
 
 ## Lancement
